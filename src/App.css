@@ -1,0 +1,336 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7f6;
+  color: #222;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+
+.header {
+  background: #ffffff;
+  padding: 28px 20px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: center;
+}
+
+.header h1 {
+  color: #16865b;
+  font-size: 34px;
+  margin: 0 0 6px;
+  letter-spacing: -1px;
+}
+
+.header p {
+  color: #666;
+  margin: 0;
+  font-size: 14px;
+}
+
+main {
+  max-width: 1000px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+.welcome {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.welcome h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.welcome p {
+  color: #666;
+  font-size: 15px;
+}
+
+.card {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #e5e7eb;
+}
+
+.card h2 {
+  margin-top: 0;
+  color: #16865b;
+}
+
+.input-group {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.input-group input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  min-width: 0;
+}
+
+.input-group button {
+  background: #16865b;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.member-list {
+  margin-top: 20px;
+}
+
+.member {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: #f5f7f6;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.remove-btn {
+  background: #ffe5e5;
+  color: #c62828;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.input-group button:hover {
+  background: #116b49;
+}
+
+.expense-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.expense-form input,
+.expense-form select {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  width: 100%;
+}
+
+.expense-form button {
+  background: #16865b;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.expense-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  background: #f5f7f6;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.expense-item p {
+  color: #666;
+  margin-bottom: 0;
+}
+
+.expense-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 500px) {
+  .input-group {
+    flex-direction: column;
+  }
+
+  .expense-item {
+    align-items: flex-start;
+  }
+}
+.split-members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 10px 0;
+}
+
+.split-members label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.split-members input {
+  width: auto;
+}
+
+/* Improve main content spacing */
+main {
+  max-width: 900px;
+  margin: 40px auto;
+}
+
+/* Give cards a softer appearance */
+.card {
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Improve input appearance */
+input,
+select {
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: #16865b;
+  box-shadow: 0 0 0 3px rgba(22, 134, 91, 0.12);
+}
+
+/* Improve button interaction */
+button {
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+/* Member list styling */
+.member {
+  background: #f8faf9;
+  border: 1px solid #e5e7eb;
+  padding: 14px 16px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+/* Remove member button */
+.remove-btn {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 8px 14px;
+  border-radius: 7px;
+  font-weight: 600;
+}
+
+.remove-btn:hover {
+  background: #fecaca;
+}
+
+/* Expense and balance cards */
+.expense-item {
+  background: #f8faf9;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 12px;
+}
+
+/* Expense and balance text */
+.expense-item strong {
+  color: #222;
+  font-size: 15px;
+}
+
+.expense-item p {
+  color: #666;
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+/* Delete expense button */
+.expense-item button {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+/* Balance details */
+.expense-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+/* Consistent primary buttons */
+.input-group button,
+.expense-form button {
+  background: #16865b;
+  color: white;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.input-group button:hover,
+.expense-form button:hover {
+  background: #116b49;
+}
+
+/* Custom split selection */
+.split-members {
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.split-members label {
+  background: #f0f7f3;
+  border: 1px solid #d5e9dd;
+  border-radius: 8px;
+  padding: 9px 13px;
+  font-size: 14px;
+  color: #245b42;
+}
+
+.split-members input {
+  width: auto;
+  padding: 0;
+  accent-color: #16865b;
+  cursor: pointer;
+}
