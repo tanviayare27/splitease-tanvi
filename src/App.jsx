@@ -12,6 +12,7 @@ function App() {
   const [amount, setAmount] = useState("");
   const [paidBy, setPaidBy] = useState("");
   const [splitBetween, setSplitBetween] = useState([]);
+  const [darkMode, setDarkMode] = useState(false);
 
   // Expense history
   const [expenses, setExpenses] = useState([]);
@@ -150,11 +151,17 @@ const balances = members.map((member) => {
 
 
   return (
-    <div className="app">
+    <div className={`app ${darkMode ? "dark-mode" : ""}`}>
 
       <header className="header">
         <h1>SplitEasy</h1>
         <p>Share expenses. Stay friends.</p>
+        <button
+      className="theme-btn"
+      onClick={() => setDarkMode(!darkMode)}
+        >
+      {darkMode ? "☀️ Light Mode" : "🌙 Dark Mode"}
+        </button>
       </header>
 
       <main>
