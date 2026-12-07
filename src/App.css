@@ -402,3 +402,21 @@ button:hover {
     padding-right: 130px;
   }
 }
+/* Fix invisible text in dark mode */
+
+.dark-mode .expense-item h3,
+.dark-mode .expense-item h4,
+.dark-mode .expense-item strong,
+.dark-mode .member h3,
+.dark-mode .member strong,
+.dark-mode .balance-item h3,
+.dark-mode .balance-item strong {
+  color: #f5f5f5;
+}
+
+/* Ensure expense and balance text is visible */
+.dark-mode .expense-item,
+.dark-mode .member,
+.dark-mode .card p {
+  color: #f5f5f5;
+}
