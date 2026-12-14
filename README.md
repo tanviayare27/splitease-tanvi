@@ -1,16 +1,68 @@
-# React + Vite
+# SplitEasy – Group Expense Splitter
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## About the Project
+SplitEasy is a group expense management web application that helps users track shared expenses, calculate individual balances, and manage group spending.
 
-Currently, two official plugins are available:
+## Features
+- Add and remove group members.
+- Add and manage group expenses.
+- Split expenses among selected members.
+- Calculate total group spending.
+- Automatically calculate individual balances.
+- Delete expenses.
+- Store data permanently using MongoDB.
+- Responsive user interface.
+- Dark and light mode.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Technologies Used
 
-## React Compiler
+**Frontend**
+- React.js
+- JavaScript
+- HTML
+- CSS
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Backend**
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
 
-## Expanding the Oxlint configuration
+**Tools**
+- Visual Studio Code
+- Postman
+- Git and GitHub
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Project Structure
+- `src/` – React frontend
+- `server/` – Express backend and MongoDB models
+- `server/models/` – Person and Expense schemas
+
+## How to Run the Project
+
+### 1. Start the Backend
+Open the server folder in the terminal:
+
+```bash
+cd server
+npm install
+node server.js
+```
+
+Configure your MongoDB connection string in `server/.env` before starting.
+
+### 2. Start the Frontend
+Open another terminal in the main project folder:
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL shown in your terminal in a browser.
+
+## Database
+MongoDB stores group members and expenses, allowing saved data to remain available after refreshing the application.
+
+## Developer
+Developed as an internship project.
