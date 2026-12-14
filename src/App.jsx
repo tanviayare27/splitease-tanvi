@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 function App() {
 
@@ -16,50 +16,133 @@ function App() {
 
   // Expense history
   const [expenses, setExpenses] = useState([]);
-  // Add member
-  const addMember = () => {
-    const newName = name.trim();
 
-    if (!newName) {
-      alert("Please enter a name");
-      return;
+
+// Load saved data from MongoDB when the app opens
+useEffect(() => {
+  const loadData = async () => {
+    try {
+      const [peopleResponse, expensesResponse] = await Promise.all([
+        fetch("http://localhost:5000/api/people"),
+        fetch("http://localhost:5000/api/expenses")
+      ]);
+
+      if (!peopleResponse.ok || !expensesResponse.ok) {
+        throw new Error("Could not load data");
+      }
+
+      const peopleData = await peopleResponse.json();
+      const expensesData = await expensesResponse.json();
+
+      setMembers(peopleData.map(person => person.name));
+
+      setExpenses(
+        expensesData.map(expense => ({
+          ...expense,
+          id: expense._id
+        }))
+      );
+
+    } catch (error) {
+      console.error("Loading error:", error);
+      alert("Could not load data from the server.");
     }
-
-    if (members.length >= 6) {
-      alert("Maximum 6 members allowed");
-      return;
-    }
-
-    if (members.some(
-      member => member.toLowerCase() === newName.toLowerCase()
-    )) {
-      alert("This member already exists");
-      return;
-    }
-
-    setMembers([...members, newName]);
-    setName("");
   };
 
+  loadData();
+}, []);
+
+  // Add member
+
+const addMember = async () => {
+  const newName = name.trim();
+
+  if (!newName) {
+    alert("Please enter a name");
+    return;
+  }
+
+  if (members.length >= 6) {
+    alert("Maximum 6 members allowed");
+    return;
+  }
+
+  if (members.some(
+    member => member.toLowerCase() === newName.toLowerCase()
+  )) {
+    alert("This member already exists");
+    return;
+  }
+
+  try {
+    const response = await fetch("http://localhost:5000/api/people", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ name: newName })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Could not add member");
+    }
+
+    setMembers([...members, data.name]);
+    setName("");
+
+  } catch (error) {
+    alert(error.message);
+  }
+};
+
   // Remove member
-  const removeMember = (index) => {
+
+const removeMember = async (index) => {
   const memberToRemove = members[index];
 
   const hasParticipated = expenses.some(
-  (expense) =>
-    expense.paidBy === memberToRemove ||
-    expense.splitBetween?.includes(memberToRemove)
+    expense =>
+      expense.paidBy === memberToRemove ||
+      expense.splitBetween?.includes(memberToRemove)
   );
 
   if (hasParticipated) {
-  alert("This member is involved in existing expenses and cannot be removed.");
-  return;
+    alert("This member is involved in existing expenses and cannot be removed.");
+    return;
   }
 
-  setMembers(members.filter((_, i) => i !== index));
+  const personResponse = await fetch("http://localhost:5000/api/people");
+  const peopleData = await personResponse.json();
 
-  if (paidBy === memberToRemove) {
-    setPaidBy("");
+  const person = peopleData.find(p => p.name === memberToRemove);
+
+  if (!person) {
+    alert("Member not found in database");
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      `http://localhost:5000/api/people/${person._id}`,
+      { method: "DELETE" }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Could not remove member");
+    }
+
+    setMembers(members.filter((_, i) => i !== index));
+
+    if (paidBy === memberToRemove) {
+      setPaidBy("");
+    }
+
+  } catch (error) {
+    alert(error.message);
   }
 };
 
@@ -74,8 +157,7 @@ function App() {
 };
 
   // Add expense
-  const addExpense = () => {
-
+   const addExpense = async () => {
     if (!description.trim()) {
       alert("Please enter expense description");
       return;
@@ -92,32 +174,69 @@ function App() {
     }
 
     if (splitBetween.length === 0) {
-      alert("Please select at least one member to split the expense");
+      alert("Please select at least one member");
       return;
     }
 
-    const newExpense = {
-      id: Date.now(),
-      description: description.trim(),
-      amount: Number(amount),
-      paidBy: paidBy,
-      splitBetween: [...splitBetween]
-    };
+    try {
+      const response = await fetch("http://localhost:5000/api/expenses", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          description: description.trim(),
+          amount: Number(amount),
+          paidBy,
+          splitBetween
+        })
+      });
 
-    setExpenses([...expenses, newExpense]);
+      const data = await response.json();
 
-    setDescription("");
-    setAmount("");
-    setPaidBy("");
-    setSplitBetween([]);
+      if (!response.ok) {
+        throw new Error(data.message || "Could not add expense");
+      }
+
+      setExpenses([...expenses, {
+        ...data,
+        id: data._id
+      }]);
+
+      setDescription("");
+      setAmount("");
+      setPaidBy("");
+      setSplitBetween([]);
+
+    } catch (error) {
+      alert(error.message);
+    }
   };
 
   // Delete expense
-  const deleteExpense = (id) => {
-    setExpenses(
-      expenses.filter(expense => expense.id !== id)
+  
+const deleteExpense = async (id) => {
+  try {
+    const response = await fetch(
+      `http://localhost:5000/api/expenses/${id}`,
+      {
+        method: "DELETE"
+      }
     );
-  };
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Could not delete expense");
+    }
+
+    setExpenses(expenses.filter(expense => expense.id !== id));
+
+  } catch (error) {
+    alert(error.message);
+  }
+};
+
 
   // Calculate total spending
   const total = expenses.reduce(
