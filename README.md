@@ -99,4 +99,51 @@ Then start the backend:
 node server.js
 ```
 
-The
+The backend runs on port 5000.
+
+### 3. Start the Frontend
+
+Open another terminal in the main project folder:
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL displayed in the terminal (usually `http://localhost:5173`).
+
+## API Endpoints
+
+### Authentication
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register a user |
+| POST | `/api/auth/login` | Login a user |
+| GET | `/api/auth/me` | Get logged-in user |
+
+### Groups and Expenses
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/groups` | Get user's groups |
+| POST | `/api/groups` | Create a group |
+| DELETE | `/api/groups/:id` | Delete a group |
+| GET | `/api/groups/:id/expenses` | Get group expenses |
+| POST | `/api/groups/:id/expenses` | Add an expense |
+| PUT | `/api/groups/:id/expenses/:expenseId` | Update an expense |
+| DELETE | `/api/groups/:id/expenses/:expenseId` | Delete an expense |
+
+Protected endpoints require a valid JWT token.
+
+## Database
+
+MongoDB is used to store user accounts, groups, and expenses. Mongoose schemas define the database structure and relationships.
+
+## Testing
+
+API endpoints were tested using Postman, including registration, login, protected routes, group management, and expense operations.
+
+## Developer
+
+Developed as an internship project.
