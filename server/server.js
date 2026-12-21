@@ -3,6 +3,8 @@ const express = require("express");
 const mongoose = require("mongoose");
 const dotenv = require("dotenv");
 const cors = require("cors");
+const authRoutes = require("./routes/authRoutes");
+const groupRoutes = require("./routes/groupRoutes");
 
 dotenv.config();
 
@@ -16,6 +18,8 @@ console.log("Person model:", Person);
 console.log("Person.find type:", typeof Person.find);
 
 app.use(express.json());
+app.use("/api/auth", authRoutes);
+app.use("/api/groups", groupRoutes);
 
 // Test route
 app.get("/", (req, res) => {
