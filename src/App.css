@@ -479,3 +479,91 @@ button:hover {
   gap: 12px;
   margin-left: auto;
 }
+.auth-message {
+  color: #e53935;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 12px 0;
+  text-align: center;
+  padding: 10px;
+  background: #ffebee;
+  border-radius: 8px;
+}
+
+/* LOGIN AND REGISTER PAGE */
+
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 35px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  color: #25233a;
+}
+
+.auth-card h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  color: #30245f;
+}
+
+.auth-card p {
+  color: #777;
+  margin-bottom: 20px;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 13px 15px;
+  margin: 9px 0;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  font-size: 15px;
+  outline: none;
+  box-sizing: border-box;
+  background: #fafafa;
+  color: #222;
+}
+
+.auth-card input:focus {
+  border-color: #7653c5;
+  box-shadow: 0 0 0 3px rgba(118, 83, 197, 0.12);
+}
+
+.auth-card button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.auth-card button:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.auth-message {
+  color: #e53935 !important;
+  background: #ffebee;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+}

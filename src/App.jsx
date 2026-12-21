@@ -12,6 +12,7 @@ function App() {
   const [authName, setAuthName] = useState("");
   const [authEmail, setAuthEmail] = useState("");
   const [authPassword, setAuthPassword] = useState("");
+  const [authMessage, setAuthMessage] = useState("");
 
   // Groups
   const [groups, setGroups] = useState([]);
@@ -81,10 +82,25 @@ function App() {
 
       const data = await response.json();
 
-      if (!response.ok) {
-        throw new Error(data.message || "Authentication failed");
-      }
+     if (!response.ok) {
+  if (authMode === "login" && response.status === 401) {
+    setAuthMessage(
+      "Hmm... even SplitEasy can't recognize you! 🤔 Try again!"
+    );
+  } 
+  else if (authMode === "register" && response.status === 409) {
+    setAuthMessage(
+      "Oops! You're already on our guest list! 🎉 Try logging in!"
+    );
+  } 
+  else {
+    setAuthMessage(
+      "Our money managers are taking a coffee break! ☕ Try again."
+    );
+  }
 
+  return;
+}
       if (!data.token) {
         throw new Error("Server did not return a login token");
       }
@@ -92,10 +108,14 @@ function App() {
       localStorage.setItem("token", data.token);
       setCurrentUser(data.user || null);
       setToken(data.token);
+      setAuthMessage(
+  "Welcome aboard! Let's split some bills! 💸"
+);
 
       setAuthName("");
       setAuthEmail("");
       setAuthPassword("");
+      
 
       alert(
         authMode === "login"
@@ -521,6 +541,9 @@ function App() {
               value={authPassword}
               onChange={(e) => setAuthPassword(e.target.value)}
             />
+            {authMessage && (
+  <p className="auth-message">{authMessage}</p>
+)}
 
             <button onClick={handleAuth}>
               {authMode === "login" ? "Login" : "Register"}
