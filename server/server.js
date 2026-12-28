@@ -16,7 +16,11 @@ app.get("/api/health", (req, res) => {
   });
 });
 app.use(cors({
-  origin: "http://localhost:5173"
+  origin: [
+    "http://localhost:5173",
+    "https://splitease-tanvi.vercel.app/"
+  ],
+  credentials: true
 }));
 const Expense = require("./models/Expense");
 const Person = require("./models/Person");
