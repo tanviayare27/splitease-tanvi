@@ -27,6 +27,20 @@ const expenseSchema = new mongoose.Schema({
     default: [],
   },
 
+  splitDetails: [
+  {
+    member: {
+      type: String,
+      required: true,
+    },
+    share: {
+      type: Number,
+      required: true,
+      min: 0,
+    },
+  },
+],
+
   date: {
     type: Date,
     default: Date.now,

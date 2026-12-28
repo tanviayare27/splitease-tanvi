@@ -567,3 +567,541 @@ button:hover {
   border-radius: 8px;
   font-size: 14px;
 }
+/* DASHBOARD LAYOUT */
+
+.dashboard-layout {
+  display: flex;
+  min-height: calc(100vh - 90px);
+  background: #f6f9f7;
+}
+
+.sidebar {
+  width: 240px;
+  min-width: 240px;
+  background: #ffffff;
+  border-right: 1px solid #e5ede7;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.sidebar h2 {
+  color: #16865b;
+  font-size: 24px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar nav a {
+  text-decoration: none;
+  color: #405047;
+  padding: 13px 15px;
+  border-radius: 10px;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.sidebar nav a:hover {
+  background: #e8f5ee;
+  color: #16865b;
+}
+
+.dashboard-main {
+  flex: 1;
+  padding: 30px;
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+.dashboard-main section {
+  scroll-margin-top: 25px;
+}
+
+/* SplitEasy Dark Green Background */
+.app {
+  min-height: 100vh;
+  background-color: #002b20;
+  background-image:
+    linear-gradient(rgba(0, 25, 18, 0.15), rgba(0, 25, 18, 0.15)),
+    url("./assets/spliteasy-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Transparent dashboard layout */
+.dashboard-layout,
+.dashboard-content,
+.dashboard-main {
+  background: transparent;
+}
+
+/* Transparent Glass Sidebar */
+.sidebar {
+  background: rgba(0, 35, 25, 0.65) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Transparent Dashboard Cards */
+.card,
+.summary-card,
+.welcome {
+  background: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Transparent Expense and Member Items */
+.expense-item,
+.member {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+/* White Text */
+.sidebar,
+.card,
+.summary-card,
+.welcome {
+  color: #ffffff;
+}
+.summary-cards {
+  display: flex;
+  gap: 50px;
+  background: transparent;
+  border: none;
+}
+
+.summary-card {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Welcome Header */
+.dashboard-header {
+  width: 100%;
+  padding: 30px 25px;
+  margin-bottom: 20px;
+  background: transparent;
+  border: none;
+  box-sizing: border-box;
+}
+
+.welcome-content h1 {
+  font-size: 36px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 12px;
+  letter-spacing: -1px;
+}
+
+.welcome-content h1 span {
+  color: #65e6a5;
+}
+
+.welcome-content p {
+  font-size: 17px;
+  color: #b9e8d2;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+.welcome-content h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -1.2px;
+}
+
+.welcome-content p {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+}
+/* Dashboard Page Heading */
+.page-heading h1 {
+  color: #ffffff !important;
+  font-family: 'Poppins', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.page-heading p {
+  color: #c5e8d7 !important;
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+}
+.expenses-top-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  gap: 24px;
+  align-items: start;
+  width: 100%;
+}
+
+.expenses-top-grid > .card,
+.expenses-top-grid > .spending-chart-card {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 850px) {
+  .expenses-top-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+/* Expense page text visibility */
+.page-content,
+.page-content h1,
+.page-content h2,
+.page-content h3 {
+  color: #ffffff;
+}
+
+/* Spending by Category */
+.spending-chart-card h2 {
+  color: #ffffff !important;
+}
+
+.spending-chart-card p {
+  color: #d1e8ff !important;
+}
+
+/* Expense History */
+.expense-item strong {
+  color: #ffffff !important;
+}
+
+.expense-item p {
+  color: #d1e8ff !important;
+}
+
+.expense-actions strong {
+  color: #ffffff !important;
+}
+
+/* Form labels */
+.expense-form label,
+.expense-form p {
+  color: #ffffff !important;
+}
+/* Make split member names readable */
+.split-members label {
+  color: #123b2d !important;
+  background: #e8f5ee !important;
+  font-weight: 600 !important;
+  opacity: 1 !important;
+}
+
+.split-members label input {
+  accent-color: #16865b;
+}
+/* Login and Register background */
+.app.auth-page {
+  min-height: 100vh;
+  background-image: url("./assets/auth-bg.webp") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed;
+}
+
+/* Center authentication card */
+.auth-page .auth-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  box-sizing: border-box;
+}
+
+/* Glass effect on login/register card */
+.auth-page .auth-card {
+  background: rgba(5, 25, 48, 0.82);
+  border: 1px solid rgba(100, 190, 255, 0.3);
+  backdrop-filter: blur(12px);
+  color: white;
+}
+
+.auth-page .auth-card h1,
+.auth-page .auth-card h2,
+.auth-page .auth-card p {
+  color: white;
+}
+/* Login and Register page background */
+.app.auth-page {
+  background: url("./assets/auth-bg.webp") center center / cover no-repeat fixed !important;
+  min-height: 100vh;
+}
+
+/* Remove old purple background */
+.auth-page .auth-container {
+  background: transparent !important;
+  min-height: 100vh;
+}
+
+/* Login/Register glass card */
+.auth-page .auth-card {
+  background: rgba(3, 20, 40, 0.88) !important;
+  border: 1px solid rgba(60, 170, 255, 0.4);
+  backdrop-filter: blur(12px);
+  color: white;
+}
+
+/* GROUP ACTION BUTTONS */
+.group-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.group-actions button {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* DELETE BUTTON */
+.group-actions .delete-btn {
+  background: #ffe5e5;
+  color: #c62828;
+}
+
+/* EDIT GROUP MODAL */
+.edit-group-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.edit-group-content {
+  width: 100%;
+  max-width: 450px;
+  padding: 28px;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #173b2d;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+}
+
+.edit-group-content h2 {
+  margin-top: 0;
+  margin-bottom: 22px;
+}
+
+.edit-group-content label {
+  display: block;
+  margin: 14px 0 7px;
+  font-weight: 600;
+}
+
+.edit-group-content input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #cbded3;
+  border-radius: 8px;
+}
+
+.edit-hint {
+  font-size: 13px;
+  color: #668074;
+  margin: 12px 0 18px;
+}
+
+/* DASHBOARD BALANCES AND SETTLEMENTS */
+.dashboard-finance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.dashboard-finance-grid > .card {
+  min-width: 0;
+}
+
+.settled-up-card {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  margin-top: 20px;
+  background: rgba(220, 245, 230, 0.85);
+  border: 1px solid #a8d8b9;
+}
+
+.settled-up-card h2 {
+  color: #176b43;
+}
+
+@media (max-width: 768px) {
+  .dashboard-finance-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =================================
+   TASK 5 - MOBILE RESPONSIVENESS
+================================= */
+
+/* Prevent horizontal scrolling */
+.dashboard-layout {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.dashboard-content {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.dashboard-main {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Tablet screens */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 200px;
+    min-width: 200px;
+    padding: 24px 14px;
+  }
+}
+
+/* Mobile screens */
+@media (max-width: 768px) {
+  .dashboard-layout {
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 12px;
+    gap: 12px;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .sidebar nav,
+  .sidebar .sidebar-nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .dashboard-content {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .dashboard-main {
+    padding: 14px;
+  }
+
+  .summary-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card,
+  .summary-card {
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}
+
+/* Small mobile screens */
+@media (max-width: 480px) {
+  .summary-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .page-heading h1 {
+    font-size: 24px;
+  }
+
+  .expense-item {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .group-actions {
+    gap: 6px;
+  }
+
+  .group-actions button {
+    padding: 8px 10px;
+  }
+}
+
+/* MOBILE-FRIENDLY FORMS */
+@media (max-width: 768px) {
+  input,
+  select,
+  textarea {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  button {
+    max-width: 100%;
+  }
+
+  .form-group,
+  .expense-form,
+  .profile-edit-form {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .profile-actions {
+    flex-wrap: wrap;
+  }
+
+  .edit-group-content {
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+  }
+}
+
+/* MOBILE NAVIGATION SPACING */
+@media (max-width: 768px) {
+  .sidebar a {
+    padding: 10px 12px;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+  }
+}
