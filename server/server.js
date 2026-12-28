@@ -18,7 +18,7 @@ app.get("/api/health", (req, res) => {
 app.use(cors({
   origin: [
     "http://localhost:5173",
-    "https://splitease-tanvi.vercel.app/"
+    "https://splitease-tanvi.vercel.app"
   ],
   credentials: true
 }));
