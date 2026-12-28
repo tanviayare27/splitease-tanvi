@@ -9,6 +9,12 @@ const groupRoutes = require("./routes/groupRoutes");
 dotenv.config();
 
 const app = express();
+app.get("/api/health", (req, res) => {
+  res.status(200).json({
+    status: "OK",
+    message: "SplitEasy Backend is healthy",
+  });
+});
 app.use(cors({
   origin: "http://localhost:5173"
 }));
