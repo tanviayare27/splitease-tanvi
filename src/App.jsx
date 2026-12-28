@@ -48,7 +48,7 @@ function App() {
 
   const [darkMode, setDarkMode] = useState(false);
 
-  const API = "http://localhost:5000";
+  const API = "https://splitease-tanvi.onrender.com";
 
   // LOGOUT
   const logout = () => {
